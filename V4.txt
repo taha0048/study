@@ -1,0 +1,578 @@
+CODEX BUILD BRIEF — STUDY OS / EXAM COMMAND CENTER
+Version 4.0 — autonomous execution edition; replaces all earlier planner prompts
+
+PURPOSE
+Build a beautiful, fully working personal exam-revision planner in the CURRENT repository. Research and reuse suitable open-source components where doing so genuinely improves the product. The result should feel like a distinctive, premium productivity application—not a generic AI dashboard or a static timetable.
+
+Work autonomously through inspection, focused research, implementation, visual QA, and functional verification. Do not stop after a plan or repository shortlist. Do not restart the project unnecessarily. Optimize for the best result with the least unnecessary complexity.
+
+============================================================
+1. AUTONOMOUS EXECUTION — DO NOT WAIT FOR MY APPROVAL
+============================================================
+
+The user will be away while you work. Your job is to complete the application end-to-end in this run, not to prepare a plan and wait for the user.
+
+EXECUTION RULES
+- Work autonomously from repository inspection through research, implementation, testing, visual QA, bug fixing, and final handoff.
+- Do NOT stop after a plan, research shortlist, architecture proposal, first screenshot, or initial implementation.
+- Do NOT ask the user to approve the plan, choose a library, choose a color, approve routine code changes, or authorize normal in-workspace commands. Make sensible, reversible engineering and design decisions yourself.
+- Do NOT enter a planning-only mode that pauses execution. If a brief plan is useful, write it in your internal task notes or briefly state it, then continue implementation in the same run.
+- Do NOT finish with questions such as “Should I continue?”, “Would you like me to implement this?”, or “Which option do you prefer?”.
+- When one approach fails, diagnose it and try the next sensible approach. Make at least two materially different attempts for an ordinary implementation/test problem before recording it as a blocker.
+- If an optional capability is unavailable, build the best working alternative and keep going. Do not let an unavailable animation, library, screenshot service, or optional integration block the entire product.
+- If internet access is unavailable, do not fabricate research or pretend you inspected GitHub. Use any accessible official documentation/search capability, proceed with verified local resources, and clearly note which online research could not be completed.
+- If a permission boundary blocks an action, do not attempt to bypass it, weaken security, or access files outside the project. Continue all work possible within the existing permissions and record the exact blocker in the handoff. Do not wait indefinitely for the user.
+- Do not perform high-impact external actions: do not deploy, publish, push commits, delete unrelated files, change account settings, spend money, create accounts, or transmit private project content. None of these is required to finish this local website.
+- Protect the current repository and user data. Use normal local project commands only. Keep changes inside the current project unless a required build tool uses its standard cache location.
+
+AUTONOMY AND PERMISSIONS SETUP
+The user intends to leave the computer while this task runs. Work within the permissions already configured in Codex.
+- Preferred local permission posture: workspace-write sandbox with the project directory writable. This lets routine edits, tests, and local commands run without repeated prompts while keeping the rest of the machine protected.
+- If the Codex interface offers “Approve for me” / automatic review, the user may select it before leaving to reduce eligible approval interruptions. This is not permission to bypass the sandbox, and it does not override network restrictions, sign-in prompts, or all high-risk approvals.
+- Do NOT select unrestricted “Full access” merely to avoid interruptions. Do not change security settings yourself.
+- Online research and package installation require network availability under the host's policy. If network access is disabled or a domain is blocked, use allowed sources and continue without bypassing that restriction.
+- Browser sign-in, account authentication, CAPTCHA, and other user-presence checks cannot be completed by guessing or circumventing them. If one appears, leave that part uncompleted and continue independent work.
+
+CONTINUOUS COMPLETION LOOP
+Repeat this loop until the acceptance criteria are met or a real environment limitation remains:
+1. Inspect the repository and current state.
+2. Make the next highest-value implementation change.
+3. Run the relevant checks immediately.
+4. Launch the app and inspect the rendered result when browser/preview tools are available.
+5. Fix defects found; do not merely list them.
+6. Re-run checks and inspect again after fixes.
+7. Continue to the next screen/feature until the complete app is usable.
+
+DEFINITION OF DONE
+The work is complete only when:
+- The requested app is implemented in the existing repository.
+- All exam data and subject corrections in this brief are represented correctly.
+- Core navigation, daily agenda, exam calendar, subject pages, focus timer, progress tracking, persistence, and backup functions work.
+- The application builds and available tests pass, or specific pre-existing/environment failures are documented honestly.
+- The actual UI has been inspected at desktop and mobile widths if a browser/preview facility is available.
+- Major visible defects have been fixed rather than left as TODOs.
+- The final response tells the user how to run the app and summarizes completed checks and genuine limitations.
+
+Do not interpret “autonomous” as permission to fake tool results, ignore security boundaries, or claim unperformed checks. The goal is to finish everything safely possible without waiting for routine user approvals.
+
+============================================================
+2. INSPECT AND PRESERVE THE CURRENT PROJECT
+============================================================
+
+Before making changes:
+- Inspect the working tree, existing source, package files, scripts, README, and any current instructions relevant to the files you will touch.
+- Identify the existing runtime, framework, package manager, architecture, and working commands. Do not assume the project is empty or that it uses a particular framework.
+- If the app already runs, launch it once and note its current state.
+- Preserve working functionality and user data. Do not overwrite or delete unrelated work.
+- Keep the current stack whenever practical. A small vanilla JavaScript app can be excellent. Do not migrate to React, TypeScript, Tailwind, or another framework just because a reference repo uses it.
+- If a migration or new dependency is genuinely worthwhile, explain the concrete benefit and cost in the plan, then choose the smallest useful change.
+
+============================================================
+3. OPEN-SOURCE RESEARCH AND CODE REUSE
+============================================================
+
+Research online before major UI implementation. Find strong open-source examples for:
+1. Premium productivity dashboards and information hierarchy.
+2. Pomodoro / focus timers and countdown controls.
+3. Daily and weekly agenda / calendar / time-block scheduling.
+4. Progress charts and compact analytics.
+5. Accessible UI primitives, navigation, menus, search, toggles, dialogs, and motion.
+
+Possible starting points (not mandatory): shadcn/ui and Radix UI, Aceternity UI, Magic UI, Tremor, Recharts, Lucide, Motion, Cal.com, and well-maintained open-source Pomodoro or study-planner repositories. Search for better or more focused alternatives too. Do not assume the examples remain suitable; verify the current code, compatibility, maintenance and license.
+
+Research efficiently:
+- Build a small shortlist—normally no more than 2–3 serious candidates per need.
+- Inspect the actual repository, specific component source, official demo/docs, dependencies, accessibility, responsive behavior, maintenance activity, and license file.
+- Prioritize fit with the current stack and the quality of the actual component over popularity or number of GitHub stars.
+- Reuse a few compatible pieces, not a pile of unrelated UI kits. A consistent design system matters more than maximizing the number of repos.
+- Prefer a self-contained component or a small pattern adaptation over copying an entire app.
+- Publicly visible code is not automatically reusable. Use code only when the applicable license is clear and its terms can be followed. Prefer MIT, Apache-2.0, BSD, or ISC where appropriate, but verify the exact repository/component license and required notices.
+- Do not copy proprietary Linear, Notion, Raycast, or other closed-source code, brand assets, logos, or illustrations. Use them only as broad visual references.
+- Do not add remote CDN runtime dependencies. Prefer installed/local dependencies so the app remains usable without a third-party runtime connection.
+- Do not install multiple libraries that solve the same problem. Use CSS/SVG/native browser features when they are simpler and equally good.
+- If browsing is blocked, do not invent research results. Explain the limitation and continue with local code and verified sources available to you.
+
+Create `DESIGN_RESEARCH.md` only for components/code actually reused. For each, record: project, repository URL, demo/docs URL, verified license and where it was checked, exact component/file reused or adapted, why selected, adaptation made, and required attribution. Add `THIRD_PARTY_NOTICES.md` or preserve upstream notices when required. Do not list projects as reused if you only looked at their screenshots.
+
+============================================================
+4. VISUAL DIRECTION — DISTINCTIVE, NOT GENERIC “AI SAAS”
+============================================================
+
+Create a cohesive visual identity for a student’s Study OS. The app is the product; its real product content is the timetable, next exam, current focus session, subjects, and actual progress. Show those real things prominently instead of decorative blobs or generic stock imagery.
+
+Design principles:
+- Use a premium dark interface as the default, with a considered light theme if it can be added cleanly.
+- Avoid the stereotypical purple/pink/blue AI gradient hero. Choose one distinctive, confident accent palette. A graphite/ink base with a sharp chartreuse or warm amber accent is one promising direction, but choose the final palette deliberately and check contrast. Do not use color as the only status signal.
+- Give typography character. Use a strong display face for key headings and a highly readable UI face for dense timetable text. Verify font licensing and bundle locally; do not depend on a remote font CDN. If a distinctive font adds too much weight or licensing uncertainty, use a strong system stack.
+- Break the default centered-stack layout. On desktop, use a strong asymmetrical composition: for example, the day agenda as the main left/center column and the next exam / focus panel as a supporting right rail. Establish a clear grid and hierarchy. On mobile, deliberately recompose the layout rather than shrinking desktop columns.
+- Use the actual user data as the hero: next exam, next study block, subject, countdown, and daily goal. Example of concrete copy: “Next exam · Circuits électriques · Thu 7 Jan · 14:00”. Avoid empty marketing slogans such as “Elevate your productivity”.
+- Keep one obvious primary action per screen, such as “Start focus session”. Use quiet text links or secondary controls for other actions. Do not make several buttons compete for attention.
+- Use one consistent icon family. Do not use emoji feature cards or random emoji in place of proper icons.
+- Avoid fake stats, fake customer counts, invented completion rates, decorative charts, placeholder data, testimonials, and unsupported claims. Every metric must be computed from real planner data. Before any sessions are completed, show a truthful empty/zero state.
+- Avoid overused glassmorphism, huge glows, excessive blur, noisy gradients, floating 3D blobs, excessive rounded cards, crowded dashboards, tiny labels, and unnecessary decorative charts.
+- Use clear content labels and helpful microcopy. The interface should communicate what a control does, not use vague product-marketing language.
+- Use realistic sample UI content only from the schedule and state specified in this brief. Do not invent chapters, grades, teachers, room numbers, or exam locations.
+
+Design the main page as a purposeful workspace, not a stack of identical cards. Make the timetable easy to scan quickly, with strong typographic hierarchy, consistent alignment, breathing room, clear subject labels, visible time ranges, and restrained subject color markers.
+
+============================================================
+5. MICRO-INTERACTIONS AND MOTION — USE THESE IDEAS SELECTIVELY
+============================================================
+
+The user likes these interaction patterns from design references. Adapt them to this planner where they add clarity or delight. Do not implement every effect just to tick a list. Each animation must support an actual interaction, remain quick, and never obstruct task completion.
+
+Priority patterns to use where they fit:
+
+A. Toggle squash
+- A switch knob subtly compresses as it slides between off and on.
+- Use for real binary settings such as dark/light theme or sound alerts.
+- Keep it small, crisp, and keyboard accessible.
+
+B. Hold-to-confirm
+- Use for genuinely destructive actions such as “Reset progress”, not ordinary navigation or completing a study task.
+- Show a clear fill/progress animation while the user holds the control, then confirm the action only after the intended hold duration.
+- Provide a fully accessible keyboard alternative and clear instructions; do not make press-and-hold the only possible input. Prevent accidental activation and allow cancellation by releasing early.
+
+C. Magnetic button
+- A primary CTA may move/stretch subtly toward the pointer on desktop only, within a very small distance.
+- Disable on touch, keyboard-only interaction, and `prefers-reduced-motion`. Do not let it move away from the pointer or reduce hit-target predictability.
+
+D. Tap pill glide
+- Use a smooth shared indicator that glides between selected Day / Week / Month or similar view tabs.
+- The selected state must also be clear without animation and accessible to keyboard and screen readers.
+
+E. Skeleton handoff
+- Use skeletons only when content genuinely loads asynchronously or a real data operation is pending.
+- Transition into the final card without a jarring flash. Do not add fake loading delays to a local app that can render immediately.
+
+F. Button-to-progress
+- For actual backup import/export or another genuine file operation, let the button enter a progress state and then a truthful completion state (for example, “Download backup” → preparing file → “Backup ready”).
+- Never animate progress that is not tied to real operation status. Do not fake upload/network behavior for localStorage actions.
+
+G. Origin-aware menu
+- Context menus should scale/fade from the menu button that opened them, with the correct transform origin.
+- Include outside-click, Escape, focus management, and keyboard navigation.
+
+H. Expandable search
+- A search icon may expand into a real search field.
+- Search should actually filter subjects, sessions, tasks or dates; allow Escape to close and provide an accessible label.
+
+Optional / usually skip:
+- Velocity tilt on slider tooltips: omit unless there is a genuinely useful slider and the effect stays subtle, accessible, and non-distracting.
+- Liquid heart / like animation: omit; liking content is not a meaningful planner action. Do not add a fake social feature.
+
+Motion quality rules:
+- Define a small motion system (durations, easing, distance) and reuse it consistently.
+- Prefer transforms and opacity over animating layout dimensions or expensive blur/shadow effects.
+- Keep micro-interactions short and purposeful. Do not animate every card on every render.
+- Respect `prefers-reduced-motion`; offer the same functionality with minimal/no movement.
+- Ensure touch users get clear pressed states without hover-only functionality.
+- Test animation behavior with mouse, keyboard, touch-sized viewport, and reduced-motion setting.
+
+============================================================
+6. PRODUCT FACTS AND USER PREFERENCES
+============================================================
+
+- Product: a personal exam-revision planner / Study OS for one university student.
+- Time zone: Africa/Tunis.
+- Planner period: Thursday 31 December 2026 through Saturday 16 January 2027.
+- Wake-up: 09:00. Bedtime: 22:00.
+- Normal full revision days: 6 hours of actual study, split into eight 45-minute sessions.
+- Preferred uninterrupted session length: never more than 60 minutes; 45 minutes is the default.
+- Standard break: 15 minutes. Lunch: 12:00–13:00.
+- Preparation: attended classes but needs to revise all subjects.
+- Highest-priority / weakest subjects: Analyse 1, Algèbre 1, Circuits électriques, Optique, Électrostatique.
+- Algorithmique & programmation is excluded from revision sessions at the user's request, BUT its exam event remains visible because it is on the supplied timetable. Show a neutral reminder to verify whether attendance is required.
+
+Course-name corrections (apply everywhere):
+- Original timetable label “Électricité générale I” = OPTIQUE. Use “Optique” as the main subject/exam name. A small secondary alias may say “listed as Électricité générale I on the supplied timetable”.
+- Original timetable label “Électricité générale II” = ÉLECTROSTATIQUE. Use “Électrostatique” as the main subject/exam name. A small secondary alias may say “listed as Électricité générale II on the supplied timetable”.
+- “MATH” in the folder list represents two separate subjects: “Analyse 1” and “Algèbre 1”. Never combine them.
+- “Circuits électriques” and “Électronique numérique” are distinct subjects.
+- “Système d'exploitation 1” is a distinct subject.
+- “Français professionnel 1” is an exam subject and must have revision sessions.
+- “Tech de communication” appeared in the user’s course folder list but has no separate exam date in the supplied timetable. Show it in an “Unconfirmed course / no separate exam date supplied” area. Do not assume it is the same as Français professionnel 1, invent an exam, or schedule it as a separate exam subject unless the user later clarifies.
+
+============================================================
+7. EXAM TIMETABLE — SOURCE OF TRUTH
+============================================================
+
+These exact exam events were read from the user's timetable image. All times are Africa/Tunis local time. Do not invent room, campus, teacher, or location information.
+
+THURSDAY 07 JANUARY 2027
+- 11:30–13:00 — Français professionnel 1
+- 14:00–15:30 — Circuits électriques
+
+FRIDAY 08 JANUARY 2027
+- 14:00–15:30 — Électronique numérique
+
+MONDAY 11 JANUARY 2027
+- 14:00–15:30 — Optique (original timetable label: Électricité générale I)
+
+TUESDAY 12 JANUARY 2027
+- 11:30–13:00 — Algèbre 1
+- 14:00–15:30 — Algorithmique & programmation (exam event only; zero revision sessions)
+
+WEDNESDAY 13 JANUARY 2027
+- 14:00–15:30 — Analyse 1
+
+THURSDAY 14 JANUARY 2027
+- 11:30–13:00 — Système d'exploitation 1
+- 14:00–15:30 — Électrostatique (original timetable label: Électricité générale II)
+
+No exams were listed for January 9, 10, 15, or 16. Do not invent any.
+
+============================================================
+8. DAILY ROUTINE AND TIME BLOCKS
+============================================================
+
+For regular full revision days use these exact study slots:
+- 09:00 — Wake up / breakfast / get ready (not study time)
+- S1 09:15–10:00
+- Break 10:00–10:15
+- S2 10:15–11:00
+- Break 11:00–11:15
+- S3 11:15–12:00
+- Lunch 12:00–13:00
+- S4 13:00–13:45
+- Break 13:45–14:00
+- S5 14:00–14:45
+- Break 14:45–15:00
+- S6 15:00–15:45
+- Break 15:45–16:00
+- S7 16:00–16:45
+- Break 16:45–17:00
+- S8 17:00–17:45
+- From 17:45 — free time / dinner / rest. Protect the 22:00 bedtime.
+
+Eight 45-minute sessions = 360 minutes = exactly 6 hours of planned study. Breaks, lunch, free time, and exam duration do NOT count as study minutes.
+
+Full study days: December 31–January 6 and January 9–10. Exam days use the specific lighter agenda below; display study minutes separately from exam duration. Do not falsely call exam time “study”. The app may show a separate “total academic load” combining exam duration and study duration, but label it clearly.
+
+============================================================
+9. DAY-BY-DAY REVISION PLAN
+============================================================
+
+For full-study days, each numbered S1–S8 entry occupies the matching time slot in section 8. Use concise task names; do not invent course chapter titles. These are intentions based on the user's subjects, not claims about the exact contents of their notes.
+
+THURSDAY 31 DECEMBER 2026 — FULL DAY — 6 HOURS
+S1 Circuits électriques — Review core concepts and class notes.
+S2 Circuits électriques — Solve basic circuit exercises.
+S3 Français professionnel 1 — Course notes and key vocabulary.
+S4 Français professionnel 1 — Written expression / course exercises.
+S5 Électronique numérique — Fundamental concepts.
+S6 Électronique numérique — Introductory exercises.
+S7 Optique — First part of course and key laws.
+S8 Algèbre 1 — First chapter / core definitions.
+
+FRIDAY 01 JANUARY 2027 — FULL DAY — 6 HOURS
+S1 Circuits électriques — Next course section.
+S2 Circuits électriques — Application exercises.
+S3 Électronique numérique — Theory.
+S4 Électronique numérique — Practice exercises.
+S5 Français professionnel 1 — Vocabulary and written practice.
+S6 Optique — Laws, diagrams, definitions.
+S7 Algèbre 1 — Definitions and methods.
+S8 Analyse 1 — Key concepts and definitions.
+
+SATURDAY 02 JANUARY 2027 — FULL DAY — 6 HOURS
+S1 Circuits électriques — Exam-style problem solving.
+S2 Circuits électriques — Corrections and weak-point log.
+S3 Électronique numérique — Next course section.
+S4 Électronique numérique — Practice problems.
+S5 Français professionnel 1 — Summary and active recall.
+S6 Optique — Exercises.
+S7 Électrostatique — Introductory theory and definitions.
+S8 Système d'exploitation 1 — First part of course.
+
+SUNDAY 03 JANUARY 2027 — FULL DAY — 6 HOURS
+S1 Circuits électriques — Timed exercises.
+S2 Circuits électriques — Correct timed exercises.
+S3 Électronique numérique — Difficult concepts.
+S4 Électronique numérique — Exercises without notes.
+S5 Français professionnel 1 — Active recall and practice.
+S6 Algèbre 1 — Exercises.
+S7 Analyse 1 — Theory and definitions.
+S8 Optique — Exercises and diagrams.
+
+MONDAY 04 JANUARY 2027 — FULL DAY — 6 HOURS
+S1 Circuits électriques — Mock exam / longer exercise set.
+S2 Circuits électriques — Corrections and error log.
+S3 Électronique numérique — Exam-style questions.
+S4 Français professionnel 1 — Written practice.
+S5 Optique — Formulas and laws.
+S6 Algèbre 1 — Exercises and corrections.
+S7 Analyse 1 — Theorems / key methods from class.
+S8 Système d'exploitation 1 — Course review and definitions.
+
+TUESDAY 05 JANUARY 2027 — FULL DAY — 6 HOURS
+S1 Circuits électriques — Weakest topics.
+S2 Circuits électriques — Timed problem solving.
+S3 Électronique numérique — Theory and logic methods.
+S4 Électronique numérique — Exercises.
+S5 Français professionnel 1 — Review and self-test.
+S6 Optique — Exam-style exercises.
+S7 Algèbre 1 — Practice problems.
+S8 Électrostatique — Theory and formulas.
+
+WEDNESDAY 06 JANUARY 2027 — FULL DAY — 6 HOURS; FINAL PREP FOR 07 JANUARY
+S1 Français professionnel 1 — Final revision and active recall.
+S2 Français professionnel 1 — Short mock / written practice and corrections.
+S3 Circuits électriques — Formula and method review.
+S4 Circuits électriques — Exam-style exercises.
+S5 Circuits électriques — Correct mistakes / weak points.
+S6 Électronique numérique — Short consolidation.
+S7 Optique — Quick review for continuity.
+S8 Algèbre 1 — Quick review for continuity.
+
+THURSDAY 07 JANUARY 2027 — EXAM DAY
+- 09:15–10:00 — Français professionnel 1 — Final recall.
+- 10:15–11:00 — Circuits électriques — Final formulas / methods.
+- 11:30–13:00 — EXAM: Français professionnel 1.
+- 13:00–14:00 — Meal / rest / transition.
+- 14:00–15:30 — EXAM: Circuits électriques.
+- 16:00–16:45 — Électronique numérique — Key concepts.
+- 17:00–17:45 — Électronique numérique — Practice questions.
+Planned study: 3 hours (not counting exams).
+
+FRIDAY 08 JANUARY 2027 — EXAM DAY
+- 09:15–10:00 — Électronique numérique — Final theory recall.
+- 10:15–11:00 — Électronique numérique — Practice exercises.
+- 11:15–12:00 — Électronique numérique — Error log / weak points.
+- 12:00–13:00 — Lunch / rest.
+- 13:00–13:45 — Électronique numérique — Final formulas and methods.
+- 14:00–15:30 — EXAM: Électronique numérique.
+- 16:00–16:45 — Optique — Key laws.
+- 17:00–17:45 — Algèbre 1 — Practice exercises.
+Planned study: 4.5 hours (not counting exam).
+
+SATURDAY 09 JANUARY 2027 — FULL DAY — 6 HOURS
+S1 Optique — Theory and laws.
+S2 Optique — Exercises.
+S3 Optique — Exam-style problems.
+S4 Algèbre 1 — Definitions and methods.
+S5 Algèbre 1 — Exercises.
+S6 Analyse 1 — Theory and key methods.
+S7 Électrostatique — Concepts and formulas.
+S8 Système d'exploitation 1 — Definitions and course notes.
+
+SUNDAY 10 JANUARY 2027 — FULL DAY — 6 HOURS; FINAL OPTIQUE PREP
+S1 Optique — Timed mock / exam-style exercises.
+S2 Optique — Corrections and error log.
+S3 Optique — Final laws, formulas, diagrams.
+S4 Algèbre 1 — Practice exercises.
+S5 Algèbre 1 — Corrections / weak points.
+S6 Analyse 1 — Problem solving.
+S7 Électrostatique — Practice exercises.
+S8 Système d'exploitation 1 — Active recall.
+
+MONDAY 11 JANUARY 2027 — EXAM DAY: OPTIQUE
+- 09:15–10:00 — Optique — Laws and formulas.
+- 10:15–11:00 — Optique — Timed exercise.
+- 11:15–12:00 — Optique — Corrections / weak points.
+- 12:00–13:00 — Lunch / rest.
+- 13:00–13:45 — Optique — Final recall.
+- 14:00–15:30 — EXAM: Optique (original timetable label: Électricité générale I).
+- 16:00–16:45 — Algèbre 1 — Definitions and methods.
+- 17:00–17:45 — Analyse 1 — Exercises.
+Planned study: 4.5 hours (not counting exam).
+
+TUESDAY 12 JANUARY 2027 — EXAM DAY: ALGÈBRE + PROGRAMMING EXAM EVENT
+- 09:15–10:00 — Algèbre 1 — Final definitions and formulas.
+- 10:15–11:00 — Algèbre 1 — Timed exercises.
+- 11:30–13:00 — EXAM: Algèbre 1.
+- 13:00–14:00 — Meal / rest / transition.
+- 14:00–15:30 — EXAM EVENT: Algorithmique & programmation. This remains visible in the timetable; zero revision sessions are planned for this subject. Display: “This exam appears on the supplied timetable. Confirm whether attendance is required.”
+- 16:00–16:45 — Analyse 1 — Practice exercises.
+- 17:00–17:45 — Analyse 1 — Corrections and error review.
+Planned study: 3 hours (not counting exams).
+
+WEDNESDAY 13 JANUARY 2027 — EXAM DAY: ANALYSE
+- 09:15–10:00 — Analyse 1 — Theorems and formulas.
+- 10:15–11:00 — Analyse 1 — Exercises.
+- 11:15–12:00 — Analyse 1 — Timed problem solving.
+- 12:00–13:00 — Lunch / rest.
+- 13:00–13:45 — Analyse 1 — Final recall / methods.
+- 14:00–15:30 — EXAM: Analyse 1.
+- 16:00–16:45 — Système d'exploitation 1 — Important definitions.
+- 17:00–17:45 — Électrostatique — Main concepts and formulas.
+Planned study: 4.5 hours (not counting exam).
+
+THURSDAY 14 JANUARY 2027 — FINAL EXAM DAY
+- 09:15–10:00 — Système d'exploitation 1 — Final definitions / active recall.
+- 10:15–11:00 — Électrostatique — Final formulas and exercise methods.
+- 11:30–13:00 — EXAM: Système d'exploitation 1.
+- 13:00–14:00 — Meal / rest / transition.
+- 14:00–15:30 — EXAM: Électrostatique (original timetable label: Électricité générale II).
+- After final exam: show “Exams completed — rest and celebrate”.
+Planned study: 1.5 hours (not counting exams).
+
+FRIDAY 15 JANUARY 2027
+- No exam listed. Show as “Buffer / recovery day”. No mandatory study. Allow optional catch-up only.
+
+SATURDAY 16 JANUARY 2027
+- No exam listed. Show as “Buffer / recovery day”. No mandatory study. Allow optional catch-up only.
+
+============================================================
+10. REQUIRED APP SCREENS AND FUNCTIONALITY
+============================================================
+
+Build a coherent responsive application. Use the existing routing approach if it is adequate; do not add a routing framework just to have one.
+
+A. DASHBOARD / TODAY
+- Current date and greeting, formatted for Africa/Tunis.
+- Next exam countdown with exact subject, date, weekday, and time.
+- Today's agenda in chronological order, with clear time rail and distinct study / break / lunch / exam states.
+- Planned study duration, actual completed duration, and progress toward today's target.
+- One prominent action to start the next relevant focus session.
+- Compact upcoming exams and useful navigation.
+- Empty state outside the active schedule and after exams are complete.
+- A distinct asymmetric desktop layout; a deliberate, usable mobile composition.
+
+B. DAILY PLAN
+- Navigate dates December 31, 2026 through January 16, 2027.
+- Previous / next day controls and a clearly selected date.
+- Render exact sessions, breaks, lunch, exam events and free time.
+- Each study session shows subject, task, time, duration, status, completion toggle, and optional note.
+- Mark complete / undo completion.
+- Allow personal session add/edit/delete without modifying official exam data.
+- Validate start/end times and prevent accidental overlap with another event. Show a useful validation message.
+
+C. EXAM CALENDAR
+- Clear agenda/list and a readable week or month view if useful.
+- Show every exam from section 7 with exact date/time.
+- Make upcoming / past status derive from current local date/time.
+- Show original aliases for Optique and Électrostatique in secondary text.
+- Keep Algorithmique & programmation visible as an exam-only event, with its attendance reminder.
+
+D. SUBJECTS
+- Exam subjects: Français professionnel 1, Circuits électriques, Électronique numérique, Optique, Algèbre 1, Analyse 1, Système d'exploitation 1, Électrostatique.
+- Display exam date/time, priority, planned sessions, completed sessions, and user notes.
+- High-priority subjects: Analyse 1, Algèbre 1, Circuits électriques, Optique, Électrostatique.
+- A distinct “Excluded from revision sessions” item for Algorithmique & programmation; its exam is still shown.
+- A distinct “Unconfirmed course” item for Tech de communication, with no invented exam date and an editable note/mapping field.
+
+E. FOCUS TIMER
+- Working 45-minute focus timer and 15-minute break mode.
+- Start, pause, resume, reset, and skip-break controls as sensible.
+- Associate the timer with the selected subject and scheduled task.
+- Clear countdown, progress indicator, timer state, and completion state.
+- At zero, show a real completion action. Do not mark study complete just because a timer was started. Define the completion rule transparently (for example, user confirms the session after the timer finishes; allow manually marking complete if the user studied without running the timer).
+- Optional sound alert, off by default. Do not request notification permission by default.
+- Implement timer state using an end timestamp / remaining duration, not by assuming setInterval fires exactly on time. Avoid timer drift and duplicate intervals.
+- Preserve running timer sensibly across refresh; recompute remaining time from the stored timestamp.
+
+F. PROGRESS / REVIEW
+- Completed vs planned sessions and actual completed study minutes/hours.
+- Daily and subject-level progress derived only from real records.
+- Optional compact weekly chart if it adds insight; no decorative or fake metrics.
+- Mistake log with subject, note, created date, and review status.
+- End-of-day reflection: “What did I understand?”, “What is still difficult?”, “What should I start with tomorrow?”
+- Do not invent streaks. If showing a streak, define and calculate it from actual completed study data.
+
+G. SETTINGS / DATA
+- Theme and timer preferences; optional sound setting.
+- Export planner state and personal edits as a JSON backup.
+- Import a prior backup with schema validation and explicit confirmation.
+- Reset progress with hold-to-confirm plus accessible keyboard alternative.
+- Resetting progress must preserve canonical exams and base schedule.
+
+============================================================
+11. DATA MODEL, PERSISTENCE, ACCESSIBILITY, SECURITY
+============================================================
+
+- Keep exams, subjects, day plans and study sessions in a centralized structured data module (or equivalent in the existing stack). Do not duplicate schedule text throughout UI components.
+- Give every event/session a stable unique ID.
+- Treat the supplied base timetable as canonical source data. User edits must be stored separately as overrides/personal events where feasible.
+- Persist user-generated edits, completion records, timer state, notes, preferences, mistake log and reflections locally. No login, cloud account, database, analytics, or backend is required.
+- Use a versioned local storage schema with safe default handling/migration. Handle corrupted or malformed data with a useful recovery message; do not silently wipe good data.
+- Validate imported JSON before changing live data. Preserve the existing state if the import is invalid.
+- Use semantic HTML, keyboard-operable controls, visible focus styles, accessible names, sensible ARIA only where needed, and adequate contrast (aim for WCAG AA).
+- Do not rely on color alone; pair subject colors with text labels or icons.
+- Ensure comfortable touch targets and mobile usability.
+- Respect `prefers-reduced-motion`.
+- No API keys, external backend, analytics, or unnecessary network requests.
+- Keep the browser console clean and errors user-friendly.
+
+DATE / TIME CORRECTNESS
+- Use Africa/Tunis for display and event calculations.
+- Store schedule dates as local-safe `YYYY-MM-DD` strings and times as `HH:mm`; avoid parsing date-only strings as UTC and shifting the date.
+- Use `Intl.DateTimeFormat` with `timeZone: 'Africa/Tunis'` for display where appropriate.
+- Calculate current date, event state, next exam, and countdown from the real clock and canonical event data—never hard-code a changing countdown.
+- Verify all weekday labels.
+- Test behavior if the browser's system timezone differs from Africa/Tunis.
+
+============================================================
+12. VISUAL QA AND ACCEPTANCE CRITERIA
+============================================================
+
+Do not call the result finished until you have checked the actual application, not just source code.
+
+DATA / SCHEDULE
+1. All dates December 31, 2026 through January 16, 2027 are available.
+2. Weekday names match the calendar.
+3. Every exam date, subject and time matches section 7.
+4. January 11 exam is Optique, with the original Électricité générale I alias.
+5. January 14 afternoon exam is Électrostatique, with original Électricité générale II alias.
+6. January 12 Algorithmique & programmation remains an exam-only event and receives zero revision sessions.
+7. Tech de communication is unconfirmed and has no invented exam date.
+8. Full revision days contain exactly eight 45-minute sessions (360 planned study minutes).
+9. Exam days show the correct lighter study plans, with exam durations counted separately.
+10. No unintended event overlaps occur.
+
+FUNCTIONALITY
+11. Navigation, date switching, calendar, and subject details work.
+12. Completing/undoing sessions updates daily and subject totals correctly.
+13. Completion, notes, and personal edits survive refresh.
+14. Timer start/pause/resume/reset and break transitions work accurately; no drift or duplicate timers.
+15. Timer refresh recovery is correct.
+16. Adding/editing/deleting personal sessions works and overlap validation is correct.
+17. Mistake log and daily reflections persist.
+18. Export/import validates data and preserves state on invalid import.
+19. Reset requires confirmation and preserves the canonical timetable.
+20. No visible dead buttons, inert menu items, fake links, or deceptive progress states.
+
+VISUAL / ACCESSIBILITY / TECHNICAL
+21. The dashboard has a distinctive and coherent visual identity, not a generic gradient-card template.
+22. Desktop hierarchy is clear and not just a centered stack of identical cards.
+23. Mobile layout is intentionally adapted and comfortable to use.
+24. Font sizes, contrast, focus states, keyboard access, and touch targets are usable.
+25. The selected micro-interactions are subtle, purposeful, and respect reduced motion.
+26. No important content is hidden behind hover-only behavior.
+27. No severe console errors, broken images, or layout overflow.
+28. Run available tests, build, lint and type checks. Fix issues caused by this task; report any unrelated pre-existing failures separately.
+29. If a browser/preview tool is available, inspect at least one desktop and one phone-sized viewport and fix visible layout problems. State honestly if visual inspection was unavailable.
+
+============================================================
+13. IMPLEMENTATION AND HANDOFF
+============================================================
+
+Implement in a focused order:
+1. Inspect and understand the current project.
+2. Research a small shortlist and verify the source/license of anything to reuse.
+3. Choose the visual direction and component strategy.
+4. Centralize and verify canonical exam/session data.
+5. Implement the core dashboard, daily schedule, calendar, subjects, focus timer, progress and settings.
+6. Add a small number of high-quality micro-interactions from section 5.
+7. Test functionality, date/time correctness, persistence, accessibility, responsive behavior and visual quality.
+8. Fix issues and provide the handoff.
+
+Keep moving after the first implementation. Do not stop just because the first page renders. Spend effort on the highest-impact visual and functional defects first. Do not add an elaborate feature that does not improve the study workflow.
+
+Final handoff must state:
+- What works and which screens/features are included.
+- Actual reused open-source projects/components and links/licenses, with `DESIGN_RESEARCH.md` and any notices path.
+- Exact local run command.
+- Build/test/lint commands run and their actual results.
+- Whether the desktop and mobile interface were visually inspected.
+- Any remaining limitations or assumptions, especially the January 12 programming exam attendance reminder and Tech de communication mapping.
+- Do not claim deployment/hosting unless it actually happened.
+
+Now inspect the existing repository, perform focused open-source research using available permitted access, and autonomously build, test, visually inspect, fix, and hand off the finished Study OS in the current project. Do not wait for the user to approve a plan or routine implementation decision.
+
+
+============================================================
+14. UNATTENDED-RUN REMINDER
+============================================================
+
+This task is intended to run while the user is away. Keep execution focused and avoid unnecessary status messages or pauses. If running in a local Codex workspace, the host machine and required Codex process must remain available; do not assume a prompt can keep a sleeping or powered-off computer running. Finish the full local build and checks before handing off.
