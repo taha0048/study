@@ -37,7 +37,8 @@ export function nextExam(now = Date.now()) {
 }
 export function freshState() {
   return { version: 1, personal: [], overrides: {}, completed: {}, notes: {}, mistakes: [],
-    reflections: {}, preferences: { theme: 'dark', sound: false, focusMinutes: 45 },
+    reflections: {}, favorites: [],
+    preferences: { theme: 'dark', sound: false, focusMinutes: 45, breakMinutes: 15, dailyTargetMinutes: 360, reducedMotion: false },
     timer: { mode: 'focus', remaining: 2700, total: 2700, end: null, sessionId: null, finished: false, paused: false } };
 }
 export function sessionsFor(state) {
@@ -111,7 +112,7 @@ export function remaining(timer, now = Date.now()) {
   return timer.end === null ? timer.remaining : Math.max(0, Math.ceil((timer.end - now) / 1000));
 }
 export function timerLength(state, mode = state.timer.mode) {
-  return (mode === 'break' ? 15 : state.preferences.focusMinutes) * 60;
+  return (mode === 'break' ? (state.preferences.breakMinutes ?? 15) : state.preferences.focusMinutes) * 60;
 }
 export function settleTimer(state, now = Date.now()) {
   const t = state.timer;
@@ -160,9 +161,17 @@ export function validateBackup(s) {
       validCalendarDate(m.date) && typeof m.reviewed === 'boolean')) return 'Invalid mistake log.';
   if (!Object.entries(s.reflections).every(([d,r]) => validDate(d) && record(r) && ['understood','difficult','tomorrow'].every(k => text(r[k]))))
     return 'Invalid reflections.';
+  if (s.favorites !== undefined && (!Array.isArray(s.favorites) || !s.favorites.every(id => validSubject(id) || id === 'tc')))
+    return 'Invalid pinned subjects.';
   const p = s.preferences, t = s.timer;
   if (!['dark','light'].includes(p.theme) || typeof p.sound !== 'boolean' || !Number.isInteger(p.focusMinutes) ||
       p.focusMinutes < 1 || p.focusMinutes > 60) return 'Invalid preferences.';
+  if (p.breakMinutes !== undefined && (!Number.isInteger(p.breakMinutes) || p.breakMinutes < 5 || p.breakMinutes > 30))
+    return 'Invalid break duration preference.';
+  if (p.dailyTargetMinutes !== undefined && (!Number.isInteger(p.dailyTargetMinutes) || p.dailyTargetMinutes < 60 || p.dailyTargetMinutes > 600))
+    return 'Invalid daily study target preference.';
+  if (p.reducedMotion !== undefined && typeof p.reducedMotion !== 'boolean')
+    return 'Invalid motion preference.';
   if (!['focus','break'].includes(t.mode) || !Number.isInteger(t.total) || t.total < 60 || t.total > 3600 ||
       !Number.isInteger(t.remaining) || t.remaining < 0 || t.remaining > t.total ||
       !(t.end === null || (typeof t.end === 'number' && Number.isFinite(t.end))) ||
@@ -170,6 +179,18 @@ export function validateBackup(s) {
       !(t.paused === undefined || typeof t.paused === 'boolean') ||
       (t.paused === true && (t.end !== null || t.finished || t.remaining === 0))) return 'Invalid timer state.';
   return null;
+}
+export function normalizeState(s) {
+  return {
+    ...s,
+    favorites: Array.isArray(s.favorites) ? [...new Set(s.favorites)] : [],
+    preferences: {
+      breakMinutes: 15,
+      dailyTargetMinutes: 360,
+      reducedMotion: false,
+      ...s.preferences
+    }
+  };
 }
 export const STORAGE_KEY = 'study-os-v4';
 export function loadState(storage) {
@@ -179,7 +200,7 @@ export function loadState(storage) {
     const parsed = JSON.parse(raw);
     const error = validateBackup(parsed);
     if (error) return { state: freshState(), warning: error, raw };
-    return { state: parsed, warning: null };
+    return { state: normalizeState(parsed), warning: null };
   } catch {
     return { state: freshState(), warning: 'Saved data could not be read. Your original data has been retained.' };
   }

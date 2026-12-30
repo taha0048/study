@@ -1,0 +1,764 @@
+STUDY-OS — GOOGLE AI STUDIO MASTER PROMPT
+Version: 3.0 — MOTION, VISUAL CRAFT & BUILD-MODE EDITION
+Date: 2026-12-30
+Purpose: Upgrade the existing Study-OS application into an exceptionally polished, visually distinctive, highly interactive study planner using Google AI Studio Build mode.
+
+======================================================================
+READ THIS FIRST — PROJECT INPUTS, SUPERSESSION AND SOURCE OF TRUTH
+======================================================================
+
+IMPORTANT: ALL EARLIER PROMPT VERSIONS ARE SUPERSEDED. THIS V3 DOCUMENT IS THE ONLY ACTIVE WRITTEN SPECIFICATION.
+
+Obsolete prompt files may remain in this project folder or in the attachments. This includes, but is not limited to:
+- `V4.txt` or `codex_exam_planner_master_prompt_v4_autonomous*.txt` (old Codex prompt);
+- `study_os_google_ai_studio_master_prompt.txt` (old AI Studio V1);
+- `study_os_google_ai_studio_master_prompt_v2_supersedes_v4.txt` (old AI Studio V2);
+- `study_os_visual_refinement_prompt.txt` (old visual-refinement addendum).
+
+DO NOT open, read, summarize, follow, merge or use any of those obsolete prompt files as an instruction source. Do not let them override or modify this V3 document. They may remain physically in the folder; do not delete them. Ignore them completely. Use this V3 document, the imported Study-OS source code and the user's later direct instructions only.
+
+This Google AI Studio Master Prompt Version 3.0 is the sole authoritative instruction document for the current task. It supersedes the earlier Google AI Studio master prompts (including V1 and V2) and all earlier visual-refinement briefs. The obsolete Codex V4 file is not an instruction source. The imported Study-OS repository is the source of truth for the existing implementation and its current working behavior.
+
+You may receive some or all of these inputs:
+
+1. The current Study-OS source code, ideally imported from its private GitHub repository into Google AI Studio Build mode.
+2. This Google AI Studio Build Master Prompt (the current and authoritative specification).
+3. Screenshots of the current Study-OS interface.
+4. Optional visual-reference screenshots or links supplied by the user.
+5. Obsolete V1/V2/visual-refinement/V4 prompt files may remain in the folder; ignore them completely as described above.
+
+Use the inputs in this order:
+
+- This Google AI Studio Build Master Prompt is the authoritative instruction and product brief for this task.
+- If an existing Study-OS repository has been imported, its source code is the ground truth for current implementation, stored data structures and working behavior. Inspect it before editing and preserve working functionality.
+- User-provided screenshots show the current visual direction that should be preserved and improved.
+- The exam dates, times, course-name corrections and study preferences explicitly restated in Section 7 of THIS document are the confirmed facts to use. Do not consult the obsolete V4 prompt to resolve them.
+- Do not invent missing course content, exam dates, progress statistics or user data. If an existing timetable contains day-by-day study sessions, preserve and improve those entries. If it does not, create a sensible editable study plan using only the confirmed exam schedule and study preferences in this document, and label generated study sessions as editable suggestions.
+
+IMPORTANT: Attaching this prompt or the obsolete V4 file alone does NOT import the existing Study-OS application. If the user wants this app improved rather than a second app built from scratch, work from the actual imported source repository. If no source project is present, state that clearly in the final report. Do not fall back to using the obsolete V4 prompt.
+
+======================================================================
+AUTHORITY NOTE — THIS VERSION SUPERSEDES EARLIER AI STUDIO PROMPTS
+======================================================================
+
+This Version 3.0 file supersedes the previous Google AI Studio master prompt V1, Google AI Studio master prompt V2, the earlier visual-refinement prompt and the obsolete Codex V4 prompt. Use THIS document as the sole active written specification for the current AI Studio task.
+
+The obsolete files (including `V4.txt`, similarly named Codex V4 copies, old Google AI Studio V1/V2 files and the earlier visual-refinement prompt) are archived and must not be opened, read, followed, merged or used as a source of requirements. If they remain in the repository, ignore them completely. Do not delete them and do not spend time opening or summarizing them.
+
+Use the imported Study-OS repository as the source of truth for existing code and working behavior; use this document for current design, motion, product and validation requirements; and use the direct current user messages for any later explicit changes.
+
+======================================================================
+======================================================================
+1. MISSION
+======================================================================
+
+Act as a senior product designer, staff frontend engineer, full-stack engineer, accessibility specialist and rigorous QA engineer.
+
+Your mission is to deliver the best possible version of Study-OS: a personal, premium-feeling exam preparation and study management application.
+
+The target is not a generic AI-generated dashboard. The result should feel like a real, deliberately art-directed productivity product: coherent, distinctive, calm, fast, delightful to use and reliable during daily exam preparation.
+
+If the current app already works, do NOT replace it with a new scaffold. Upgrade the existing application in place. Preserve the current product identity and the features the user likes. Improve the craft, not just the amount of decoration.
+
+Work autonomously on routine product, design and engineering decisions. Do not pause for approval for ordinary, reversible changes. If a Google AI Studio action genuinely requires the user to enable an external account, authorize a service, choose a billing option or grant a permission, explain the exact blocker; do not pretend it was completed. Continue all work that does not depend on that action.
+
+Do not deploy, publish, share publicly, enable billing, create paid resources or expose a public URL unless the user explicitly asks.
+
+======================================================================
+2. FIRST: INSPECT THE PROJECT BEFORE EDITING
+======================================================================
+
+If source code has been imported:
+
+1. Inspect the repository structure, package.json, framework, scripts, routing, data model, state management, persistence and all existing pages/components.
+2. Run the existing app in the AI Studio preview before making changes.
+3. Identify every working feature and record it in an internal implementation checklist.
+4. Identify the current visual language: colors, type, spacing, surfaces, navigation, density, component shapes and interaction patterns.
+5. Identify obvious defects, unfinished areas, inconsistent patterns and visual weaknesses.
+6. Preserve current working behavior unless a specific improvement requires a safe change.
+7. Create a safe checkpoint or use a separate Git branch if the connected GitHub workflow supports it. Never overwrite or discard user work intentionally.
+8. Establish a before-state visual baseline using the live preview and screenshots where available.
+
+If no source code has been imported, do not pretend to have inspected or preserved an existing application. Follow this prompt only if the user explicitly requests a fresh build; otherwise explain that the actual Study-OS repository must be imported. Never use the obsolete V4 prompt as a fallback.
+
+Before editing, produce a concise internal plan and then execute it. Do not make the user approve a routine plan.
+
+======================================================================
+3. RESEARCH AND REUSE HIGH-QUALITY OPEN-SOURCE WORK
+======================================================================
+
+Research before selecting major UI libraries or components. Use live web access and official repository pages when available.
+
+Investigate relevant options such as:
+
+- shadcn/ui and Radix UI for accessible, composable interface primitives.
+- Motion for React (or the maintained Motion package/API) for carefully controlled UI animation.
+- Lucide React for consistent interface icons.
+- Recharts or another well-maintained charting library only if charts genuinely improve the app.
+- React Aria or equivalent accessible primitives where the existing stack benefits from them.
+- High-quality calendar/timetable components if they fit the real schedule interactions.
+- Small, focused open-source interaction components for segmented controls, menus, tooltips and command/search interfaces.
+
+These are candidates, not mandatory dependencies. Inspect what the current project already uses before adding anything.
+
+For every substantial third-party component or copied source snippet:
+
+1. Locate the original repository and official documentation.
+2. Verify the license from the repository itself. Prefer MIT, Apache-2.0, BSD or ISC when compatible.
+3. Inspect maintenance signals, accessibility, package size, framework compatibility and actual code quality.
+4. Reuse the smallest useful component or primitive; do not import an entire application to obtain one visual effect.
+5. Preserve required attribution and license notices.
+6. Record the repository URL, license, exact component/package used and adaptation in DESIGN_RESEARCH.md.
+
+Never copy source code from a repository whose license is unclear or incompatible. A public GitHub repository is not automatically open source.
+
+Do not add dependencies just to make the technology stack look impressive. Prefer the existing stack and the fewest packages that deliver a real improvement.
+
+======================================================================
+4. ART DIRECTION — MAKE IT DISTINCTIVE, NOT GENERIC
+======================================================================
+
+Preserve the existing visual direction when it is already coherent. Improve it with a clear, intentional design system rather than replacing everything with a fashionable template.
+
+Visual principles:
+
+- Strong hierarchy: obvious page title, useful section headings, clear primary actions and calm secondary information.
+- Excellent typography: choose a distinctive but highly readable typeface pairing; use a disciplined type scale, line height and weights. Avoid default-looking typography when a better licensed option is easy to use.
+- Deliberate spacing: consistent spacing tokens, aligned edges, balanced density and generous breathing room around important content.
+- Thoughtful surfaces: layered backgrounds, restrained borders, subtle shadows, controlled translucency and clear elevation. Do not apply glassmorphism to every card.
+- Restrained palette: use a coherent neutral foundation and one deliberate accent system. Do not default to the familiar purple/blue AI gradient. Do not use gradients unless they have a clear design purpose.
+- Strong composition: break repetitive grids where useful, balance left/right content, use whitespace intentionally and avoid stacking identical cards without hierarchy.
+- Real product content: use actual subjects, exam dates, session data, progress and meaningful empty states. Never invent testimonials, customer numbers, success percentages or decorative statistics.
+- Icons: use one consistent icon family. Avoid emoji as substitutes for interface icons.
+- Imagery: use only imagery that serves a clear purpose. Do not add random stock images, 3D blobs or decorative illustrations to fill empty space.
+- Consistency: buttons, fields, cards, dialogs, menus, tooltips, badges and navigation should share a common visual grammar.
+
+The application should look excellent at first glance, but remain practical for repeated daily use. Visual flair must not reduce readability, focus or speed.
+
+Create or refine shared design tokens for:
+- color roles (background, surface, elevated surface, border, primary text, secondary text, accent, success, warning, danger, focus ring)
+- typography scale and font weights
+- spacing scale
+- radii
+- shadows/elevation
+- motion durations and easing
+- responsive breakpoints
+
+Do not hard-code slightly different values throughout individual components when a shared token can be used.
+
+======================================================================
+5. MOTION DESIGN SYSTEM — MAKE THE APP FEEL EXCEPTIONAL
+======================================================================
+
+The user explicitly wants a more expressive, premium and tactile interface. Do not interpret this as permission to add random movement everywhere. Build a coherent motion language that feels intentional, smooth, responsive and satisfying.
+
+The target feeling is a high-quality desktop productivity product: calm at rest, tactile on interaction, clear during transitions, and delightful when the user completes real work. The interface must remain excellent when animations are disabled.
+
+5.1 RESEARCH AND CHOOSE THE RIGHT MOTION TOOLING
+
+First inspect the existing dependencies and architecture. Reuse a library already installed if it is healthy and appropriate. Avoid installing two competing animation frameworks.
+
+Research and compare these candidates before choosing:
+
+A. Motion for React (official docs: https://motion.dev/docs/react ; repository: https://github.com/motiondivision/motion)
+- The repository currently identifies the library as MIT licensed.
+- Investigate it as the primary animation engine if the app is React and no suitable animation system already exists.
+- Relevant capabilities include spring-based motion, hover/tap gestures, scroll-linked effects, shared layout transitions, AnimatePresence, layoutId, useSpring, useVelocity and reduced-motion utilities.
+- Prefer the current `motion` package/API and current official documentation. Do not blindly copy obsolete Framer Motion syntax from old tutorials.
+
+B. Motion Primitives (repository: https://github.com/ibelick/motion-primitives ; docs: https://motion-primitives.com/docs)
+- The repository currently lists an MIT license, but also describes itself as beta.
+- Inspect individual component code, dependencies, accessibility and compatibility before reuse.
+- Use only components that materially improve this application. Adapt styles and behavior to the Study-OS design system.
+
+C. React Bits (repository: https://github.com/DavidHDev/react-bits ; docs: https://reactbits.dev/)
+- Useful as a source of visual ideas and selected animated components.
+- Its current repository license is MIT + Commons Clause, not plain MIT. Read the actual current license before using any source. Use only if the license clearly permits the intended use and distribution of the finished app. Preserve notices. If uncertain, do not copy the component; recreate the interaction independently using permissively licensed tools or CSS.
+
+D. Native CSS / Web Animations API
+- Prefer CSS transitions for simple hover, focus, opacity, color and transform changes.
+- Use native browser capabilities for simple effects when a large library would be excessive.
+
+E. Accessible primitives
+- Consider Radix UI, shadcn/ui or another compatible accessible primitive system only where it fits the existing stack. Check the current project and licenses before adding dependencies.
+
+Do not install a package simply because it is fashionable. For each dependency, state its purpose, license, bundle impact and why the current stack cannot achieve the same result cleanly.
+
+5.2 THE MOTION LANGUAGE
+
+Create a small shared motion system rather than defining arbitrary durations and easing curves in every component.
+
+Define reusable tokens or variants for:
+- instant feedback: immediate state acknowledgment;
+- micro-interactions: generally around 120–220 ms;
+- control transitions: generally around 160–260 ms;
+- popovers and menus: generally around 160–240 ms;
+- card/detail shared transitions: generally around 220–360 ms;
+- page/major view transitions: generally around 220–420 ms, used sparingly;
+- spring stiffness, damping and mass presets for tactile controls;
+- entrance staggering with small delays only when it improves hierarchy.
+
+These are starting ranges, not rigid requirements. Tune the actual timing in the live preview. Do not make the UI feel slow. Important actions must acknowledge input immediately even when a longer visual transition continues.
+
+Prefer transform, opacity and color transitions. Avoid animating expensive layout properties repeatedly. Use `layout`/shared-layout features only where the transition makes the spatial relationship clearer. Avoid promoting every element to its own compositor layer.
+
+Use restrained motion at rest. No perpetual animated backgrounds, glowing borders, floating blobs, random particles, gratuitous parallax or looping attention-grabbing effects. Ambient animation must be subtle, optional, and never compete with study content.
+
+5.3 REQUIRED INTERACTIONS FROM THE USER'S REFERENCES
+
+Implement each interaction below where it genuinely fits Study-OS. Do not create irrelevant features only to demonstrate an effect. If a specific effect has no natural use, document why it was omitted rather than forcing it into an unrelated control.
+
+1. TOGGLE SQUASH
+- Settings toggles should have a tactile knob that subtly compresses or squashes while sliding between off and on.
+- Use a spring-like transition with a clear final state.
+- Preserve native switch semantics, keyboard control, focus visibility and screen-reader state.
+
+2. HOLD TO CONFIRM
+- Use a press-and-hold confirmation for destructive actions such as clearing all progress, deleting a saved study record or resetting all settings.
+- Show a visible fill/progress indicator while the user holds the control.
+- Release or cancel before completion must abort the action.
+- Support mouse, touch and keyboard access. Provide a conventional accessible confirmation fallback where hold interaction is unsuitable.
+- Never use hold-to-confirm for normal, reversible or frequent actions.
+
+3. MAGNETIC BUTTON
+- Give the most important desktop CTA (for example, Start focus session or Resume session) a very subtle cursor attraction effect.
+- Keep the button's hitbox and layout stable. The button should move only a few pixels and return smoothly.
+- Detect fine pointer/hover capability. Disable on touch devices, keyboard navigation, reduced-motion preference and low-power contexts.
+- Do not apply magnetic behavior to every button.
+
+4. TAP PILL GLIDE
+- Day / Week / Month calendar view controls should use a shared animated active pill that glides between options.
+- Use a shared-layout transition (for example, a Motion `layoutId`) or an equally reliable method.
+- Keep selected state understandable without animation and support keyboard navigation.
+
+5. SKELETON HANDOFF
+- Use a skeleton that transitions into real content only when data is genuinely loading asynchronously (for example, importing a backup or loading an actual data source).
+- Make the skeleton shape and final content align so the handoff feels continuous.
+- Do not fake network loading or show skeletons for synchronous local state changes.
+
+6. BUTTON-TO-PROGRESS
+- Provide a lightweight local data-backup export/import utility in Settings if one does not already exist; it is a useful safety feature for a personal study planner.
+- Export should create a validated JSON backup containing the user's actual timetable edits, preferences and study history, while excluding secrets and unnecessary personal information.
+- The export button can transition into a real progress state and then a clear completed action such as Downloaded. Import must validate the file before changing stored data and must explain whether the operation merges or replaces data.
+- Display true progress if the operation exposes progress. Otherwise use an indeterminate progress indicator or clear discrete stages such as Validating → Preparing → Ready. Never invent percentages or pretend a task is still running when it is complete.
+- Keep failure, cancellation and destructive replacement states clear and recoverable.
+
+7. ORIGIN-AWARE MENU
+- Context menus opened from a session card, subject row or dashboard action should originate visually from the trigger position.
+- Use a concise scale/fade/translate transition with transform origin based on the trigger.
+- Keep menus inside the viewport, handle edge placement, support Escape, keyboard navigation and outside-click dismissal.
+
+8. SEARCH EXPAND
+- A compact search icon can expand into a real search field in the header/navigation.
+- Search actual subjects, exams and saved study sessions.
+- Animate width/opacity/focus smoothly; focus the input when opened and close with Escape.
+- On mobile, ensure it does not cover essential navigation or cause horizontal overflow.
+
+9. VELOCITY TILT
+- Use velocity-responsive tooltip tilt only if the app has a useful adjustable slider (for example, custom focus-session duration or volume).
+- Tilt should be subtle and based on actual pointer/drag velocity, then settle quickly.
+- Do not add a decorative slider just to show this effect. Provide a numeric alternative and keyboard-operable controls.
+
+10. LIQUID HEART
+- Implement a useful favorite/pin-subject feature if the existing app does not already have one: the user should be able to favorite a subject and optionally pin it to the dashboard.
+- Use a small heart icon whose fill rises smoothly like liquid when favorited, then settles. Keep the effect polished and restrained rather than cartoonish.
+- Persist favorite state and expose the action with an accessible name and keyboard/touch support. Do not add social or sharing features; this is a personal organization control.
+
+5.4 ADDITIONAL MOTION PATTERNS THE USER REQUESTED
+
+A. PULSE TO CONFIRM SUCCESS
+- On save, successful export, or completion of a real study session, provide a tiny scale/ring/checkmark pulse in the changed element.
+- Do not rely on toast messages alone, but keep any toast concise and non-blocking.
+- Never trigger success feedback before the state has actually been persisted.
+
+B. EXPAND THE SAME ELEMENT / SHARED-LAYOUT DETAIL
+- Where a session or subject card opens into a detail state, animate the same visual element into its expanded/detail position using a shared-layout transition.
+- Preserve spatial continuity and make the close transition return to the original card.
+- Use this for one or two meaningful areas, not every card.
+
+C. CROSSFADE ICONS WITH A LITTLE BLUR
+- Use a tiny opacity/blur crossfade for real icon state changes such as Play/Pause, Start/Completed, or favorite/unfavorite.
+- Keep the blur extremely subtle and brief. Icons must never become unreadable during interaction.
+
+D. RUBBER-BAND THEN SPRING BACK
+- Use restrained elastic resistance when dragging a genuinely draggable element or moving a drawer/sheet against its boundary.
+- Do not override natural document scrolling or make the whole page bounce unnecessarily.
+- Use it only for clearly draggable/reorderable objects or dismissible mobile sheets. Preserve a non-drag alternative.
+
+E. REVEAL WITH MASKS
+- Use tasteful clip-path or mask reveals for selected page sections, a focus-mode transition or a meaningful card entrance.
+- Keep the reveal short, avoid hiding content for too long, and ensure content is still accessible to assistive technology.
+- Do not use mask effects on every list row or every page load.
+
+F. STAGE THE FOCUS
+- When the user enters focus mode, smoothly dim or de-emphasize non-essential dashboard regions and bring the timer/session content forward.
+- Make exit obvious and immediate. Do not trap keyboard focus or prevent access to necessary controls.
+
+5.5 INTERACTION QUALITY PRINCIPLES
+
+Apply these principles consistently:
+
+- FREQUENCY OF USE: The more often a control is used, the less animation it should have. Frequently tapped timer controls must be immediate and nearly invisible in motion; rare celebration or onboarding moments can be more expressive.
+- FITTS'S LAW: Place important actions within easy reach and give them comfortable hit targets. Aim for at least 44 × 44 CSS pixels for touch controls where practical. Do not make clickable icons tiny.
+- HICK'S LAW: Reduce decision time by limiting competing primary actions. Each view should have one clearly dominant primary action; group or tuck away secondary actions without hiding essential functions.
+- DOHERTY THRESHOLD: Provide immediate feedback. For local interactions, acknowledge the input essentially immediately. For async actions, show a real progress or loading state promptly (target visible feedback within 400 ms where feasible). This is a feedback target, not a promise that network work completes within 400 ms.
+- DIRECT MANIPULATION: A control should respond in a way that visibly corresponds to the user's action. Avoid delayed, surprising or unrelated motion.
+- REVERSIBILITY: Non-destructive actions should be easy to undo. Destructive actions need clear warnings and accessible confirmation.
+- CONTEXT: Motion should explain what changed, where it went, or what was completed.
+
+5.6 ACCESSIBILITY, INPUT MODALITIES AND REDUCED MOTION
+
+- Respect `prefers-reduced-motion` throughout the app. Provide a setting if appropriate, but always honor the system preference.
+- Under reduced motion, replace large translations, parallax, spring overshoot, masks and magnetic effects with immediate or short opacity/color changes.
+- Every action must work with keyboard, touch and mouse as appropriate.
+- Do not make hover the only way to reveal an action.
+- Avoid focus loss during expanding search and dialogs.
+- Keep semantic state (checked, selected, expanded, pressed, disabled) accurate.
+- Do not use motion as the only way to communicate status.
+
+5.7 MOTION INVENTORY AND TESTS
+
+Create `MOTION_SYSTEM.md` or add a clear Motion System section to `DESIGN_RESEARCH.md` that lists:
+- each implemented animation;
+- the component where it appears;
+- the purpose it serves;
+- duration/easing/spring token used;
+- reduced-motion alternative;
+- interaction states tested.
+
+At minimum, visually test: toggle on/off, favorite on/off, segmented calendar view, button hover/focus/press, context menu open/close near viewport edges, expanded card open/close, search expand/close, hold-to-confirm cancel/complete, focus mode enter/exit, focus timer play/pause/complete, and reduced-motion mode.
+
+======================================================================
+5B. ART DIRECTION — AVOID GENERIC AI-DASHBOARD SLOP
+======================================================================
+
+The user explicitly dislikes generic AI-generated visual patterns. Use the existing Study-OS look as the starting point, but improve it with stronger art direction.
+
+1. NO AUTOMATIC PURPLE GRADIENT HERO
+- Do not default to the common purple/blue gradient, glowing orb, floating planet, oversized gradient blob or generic AI landing-page aesthetic.
+- Preserve the existing accent if it is already distinctive and liked. If the existing scheme is generic, propose a more memorable, restrained signature accent. A confident warm yellow, amber, acid-lime, coral or another deliberate hue may work, but choose based on the actual current interface rather than blindly forcing a color.
+- Use mostly calm, well-composed surfaces with a deliberate accent.
+
+2. SAY WHAT THE PRODUCT DOES
+- Use concise, useful interface copy. Avoid empty slogans such as “Elevate Your Learning Journey” or “Unlock Your Potential”.
+- Prefer concrete labels such as “Today's study plan”, “Next exam”, “45-minute focus session”, “Time studied this week” and “Resume session”.
+- Never create fake marketing claims or filler text.
+
+3. CHOOSE TYPOGRAPHY WITH CHARACTER
+- Inspect available fonts and choose a distinctive, highly readable type system.
+- A characterful display face may be used for major headings, with an excellent readable interface/body face.
+- Use uppercase/condensed display styles only in selective places where they improve the composition; do not make long text or all UI labels difficult to read.
+- Load fonts responsibly and provide good fallbacks.
+
+4. SHOW THE REAL PRODUCT
+- The content itself is the visual material: actual exam names, subjects, dates, time blocks, focus sessions, progress and meaningful study actions.
+- Prefer real data visualization, timeline segments, study streaks derived from recorded activity and subject markers over abstract blobs, emoji feature cards or decorative fake stats.
+- Never invent “10,000 students”, “99.9% success”, “24/7 productivity” or any metric not grounded in the user's real data.
+
+5. BREAK THE REPETITIVE CENTERED TEMPLATE
+- Do not center every heading, card and section in one repetitive vertical stack.
+- Use intentional asymmetry and balanced composition: a strong left-side page title with a useful focal panel on the right, varied card proportions, editorial spacing and clear alignment.
+- Keep grids consistent where they help scanning; break them when hierarchy benefits.
+
+6. ONE CLEAR PRIMARY ACTION
+- Give each important view one dominant primary action (for example, Start focus session or Resume session).
+- Keep secondary actions visually quieter. Do not present multiple equally loud buttons that compete for attention.
+
+7. REMOVE EMOJI FEATURE CARDS
+- Use real data, consistent line icons and clear labels instead of emoji cards.
+- An icon must clarify the action or subject, not decorate an empty card.
+
+8. REMOVE FAKE STATS AND FAKE CONTENT
+- Every number must come from real exam data, actual stored activity, or a clearly labeled editable target.
+- Do not fabricate completed hours, streaks, subject mastery, user achievements or success rates.
+
+The result should feel art-directed, purposeful, premium and recognizably Study-OS—not a generic template with extra animation.
+
+======================================================================
+6. CORE PRODUCT AREAS TO REFINE
+======================================================================
+
+Keep the current information architecture if it works. Refine these areas wherever present in the existing app:
+
+A. Main dashboard
+- Clear greeting/date context without unnecessary filler.
+- Next exam countdown based on the real schedule.
+- Today's study plan with completed/upcoming/current session states.
+- Actual study time completed today and remaining toward the daily target.
+- Subject progress based on real recorded work, not invented values.
+- A calm, useful next-action area.
+- Useful empty states for a new user with no study history.
+
+B. Timetable / calendar
+- Readable day and week views with a clear date hierarchy.
+- Distinguish study sessions, breaks and exams visually.
+- Make the current or selected day obvious.
+- Provide clear navigation between dates and views.
+- Keep exam dates/times exact.
+- Ensure mobile users can navigate the schedule without horizontal overflow or tiny text.
+
+C. Focus timer
+- Large, legible timer display and clear session type.
+- Study session default: 45 minutes.
+- Break default: 15 minutes.
+- Support start, pause, resume, reset and a clear completed state.
+- Prevent timer drift: base remaining time on timestamps/deadlines rather than trusting a rapidly incremented counter.
+- Handle page refresh and tab visibility changes safely.
+- Persist the session state if the current persistence architecture supports it.
+- Do not mark a session complete merely because the timer was opened.
+- Offer sound or vibration only as an opt-in preference.
+
+D. Subject pages / revision
+- Show only real subjects confirmed in Section 7 of this document and/or present in the imported app. Do not consult the obsolete V4 prompt.
+- Offer useful chapter/task organization without inventing course chapters.
+- Make it easy to record progress, weak areas and mistakes.
+- Keep subject names consistent everywhere.
+
+E. Analytics / progress
+- Show honest metrics derived from actual user activity.
+- Make charts readable and useful, not decorative.
+- Provide clear empty states and avoid misleading percentages when there is insufficient data.
+- Respect the user's privacy and local-first behavior.
+
+F. Settings
+- Daily study target; focus-session duration (45 minutes by default, configurable between 25 and 60 minutes); and break duration (15 minutes by default).
+- Theme and reduced-motion settings where feasible.
+- Sound preferences, notification controls and the local JSON backup import/export described in Section 5, implemented with validation and safe confirmation.
+- Confirm destructive actions clearly.
+
+======================================================================
+7. EXAM DATA AND COURSE-NAME CORRECTIONS
+======================================================================
+
+Use only the confirmed exam timetable explicitly listed below and the imported app data. All obsolete prompt files, especially Codex V4, must be ignored. Never alter exam dates or times based on guesswork.
+
+The user explicitly clarified these name mappings:
+
+- Électricité générale I = Optique.
+- Électricité générale II = Électrostatique.
+
+The user requested that Algorithmique & programmation be excluded from revision sessions. However, it appears in the official exam timetable on January 12, 2027, from 14:00 to 15:30. Therefore:
+
+- Keep the Algorithmique & programmation exam visible in the exam calendar because it appears on the supplied official timetable.
+- Do not create ordinary revision sessions for Algorithmique & programmation unless the user later changes that instruction.
+- Do not silently remove, rename or reschedule this exam.
+
+Confirmed exam timetable (the dates and times below are the facts to use; do not seek confirmation from the obsolete V4 prompt):
+
+- Thursday, January 7, 2027 — 11:30–13:00: Français professionnel 1.
+- Thursday, January 7, 2027 — 14:00–15:30: Circuits électriques.
+- Friday, January 8, 2027 — 14:00–15:30: Électronique numérique.
+- Monday, January 11, 2027 — 14:00–15:30: Optique.
+- Tuesday, January 12, 2027 — 11:30–13:00: Algèbre 1.
+- Tuesday, January 12, 2027 — 14:00–15:30: Algorithmique & programmation (exam visible; no revision sessions per user instruction).
+- Wednesday, January 13, 2027 — 14:00–15:30: Analyse 1.
+- Thursday, January 14, 2027 — 11:30–13:00: Système d'exploitation 1.
+- Thursday, January 14, 2027 — 14:00–15:30: Électrostatique.
+
+The user wants a normal study day to target six hours of actual study, split into sessions no longer than 45–60 minutes, with breaks. Their usual schedule is wake at 09:00 and sleep at 22:00. If the imported application already contains day-by-day study sessions, preserve and improve them. Otherwise, create editable suggested sessions that respect the confirmed exam dates, six-hour daily target, 45–60-minute maximum session length, 15-minute breaks, 09:00 wake time and 22:00 bedtime. Do not invent chapter names, lesson contents or completion data.
+
+======================================================================
+8. DATA, PERSISTENCE, PRIVACY AND SECURITY
+======================================================================
+
+Do not add a backend merely because Google AI Studio can provision one.
+
+For a personal, single-user exam planner, prefer the existing working persistence method or a well-implemented local-first solution (for example, localStorage or IndexedDB) unless the imported project already relies on Firebase or the user explicitly requests account-based cross-device synchronization.
+
+If Firebase or another cloud backend is already present:
+- Inspect its configuration and security rules before changes.
+- Preserve correct user isolation and authentication behavior.
+- Never weaken security rules to make an error disappear.
+- Never use unrestricted Firestore rules such as allow read, write: if true.
+- Avoid storing unnecessary personal data.
+- Do not introduce new billing or paid services without explicit user authorization.
+
+If the app does not need Gemini API features, do not add Gemini API calls just because this is Google AI Studio. Study-OS is primarily a study-planning tool; it should not require an API key for its core functionality.
+
+If secrets are required for an existing legitimate integration, use AI Studio's server-side Secrets configuration. Never hard-code secrets in frontend source, commit them to GitHub, or expose them in browser bundles.
+
+Validate and sanitize user input. Handle malformed or missing stored data without crashing. Provide safe import/export behavior if the app supports it.
+
+======================================================================
+9. GOOGLE AI STUDIO BUILD MODE — USE THE PLATFORM TO ITS FULL EXTENT
+======================================================================
+
+Treat Google AI Studio Build mode as an agentic, multi-file application development environment, not as a one-shot website generator. Use the real capabilities available in the current UI and do not assume unavailable features.
+
+9.1 IMPORT AND PROTECT THE REAL PROJECT
+
+- Work on the actual Study-OS repository imported from GitHub, not a second unrelated app.
+- If not already imported, use Build mode's Add files (+) > Import from GitHub flow.
+- Confirm the project files and key pages are present before editing.
+- If GitHub is connected, preserve the private repository and existing history. Do not create a public repository or publish a deployment.
+- Before large changes, create a safe checkpoint/branch if supported. Do not overwrite the user's code blindly.
+- If the source project is not present, stop pretending to refine it. Explain exactly what is missing.
+
+9.2 USE THE RIGHT BUILD-MODE SURFACES
+
+- LIVE PREVIEW: Run and inspect the actual application, not just source code or generated descriptions.
+- CODE TAB: Inspect important components, styles, package.json, routing, data and state logic. Make targeted code edits when they are more precise than a broad prompt.
+- CHAT ITERATION: Ask for one coherent milestone at a time (for example, dashboard visual pass, focus timer motion pass, timetable refinement, responsive QA). Do not ask Gemini to change every page in one unreviewable operation.
+- ANNOTATION MODE: Use it for precise visual changes. Select the specific component in the live preview and describe the exact desired change, behavior and constraints. Example: select the calendar tabs and request a smoothly gliding selected pill without changing calendar data or tab functionality.
+- NPM PACKAGES: Install compatible packages when useful. Inspect package.json after the agent adds dependencies. Do not install redundant animation or component libraries.
+- GITHUB SYNC: Sync meaningful checkpoints only after checking changes. If conflicts occur, inspect diffs and preserve correct changes; never blindly overwrite the local or remote version.
+- EXPORT: When appropriate, export the finished code as ZIP for local development and testing.
+
+9.3 RUN AN ITERATIVE QUALITY WORKFLOW
+
+Do not finish after the first generated change. Complete these passes autonomously:
+
+PASS 0 — BASELINE
+- Import/inspect current app.
+- Run the preview.
+- Capture baseline screenshots of all major pages.
+- Record existing features that must not regress.
+
+PASS 1 — DESIGN AUDIT AND REFERENCE RESEARCH
+- Inspect 3–5 strong reference products or component demos relevant to this app.
+- Prioritize real interface examples, not only decorative landing pages.
+- Research official docs and source repositories for any component you intend to reuse.
+- Record actual links and licenses; do not invent reference findings.
+
+PASS 2 — DESIGN SYSTEM
+- Define/normalize color, typography, spacing, radii, shadows, elevation, focus rings and motion tokens.
+- Improve composition, hierarchy, contrast and consistency without destroying the current visual identity.
+
+PASS 3 — COMPONENT CRAFT
+- Refine the navigation, dashboard cards, buttons, fields, tooltips, menus, dialogs, tabs, empty states and data visualizations.
+- Make each real control behave correctly; do not build a gallery of effects disconnected from the product.
+
+PASS 4 — PAGE-BY-PAGE VISUAL REFINEMENT
+- Dashboard.
+- Focus timer/focus mode.
+- Calendar/timetable.
+- Subjects/revision view.
+- Analytics/progress.
+- Settings and import/export if present.
+
+PASS 5 — MOTION AND MICRO-INTERACTION
+- Implement the relevant effects from Section 5.
+- Tune duration, easing, overshoot, stagger and hover behavior in the live preview.
+- Ensure reduced-motion and touch behavior.
+
+PASS 6 — FUNCTIONAL QA
+- Exercise real timer, calendar, search, settings, save, persistence, export/import and destructive-action flows.
+- Fix logic defects, not merely visual symptoms.
+
+PASS 7 — RESPONSIVE AND ACCESSIBILITY QA
+- Inspect all required viewport sizes and keyboard/touch states.
+- Fix overflow, cramped spacing, hit target problems and focus behavior.
+
+PASS 8 — FINAL POLISH
+- Capture a final screenshot set.
+- Compare final screenshots to baseline.
+- Fix the five highest-impact remaining visual or interaction defects.
+- Re-run smoke tests and production/build checks where available.
+
+9.4 USE EXTERNAL REFERENCES RESPONSIBLY
+
+Use official docs and real GitHub repositories. Good starting references—not mandatory dependencies—include:
+
+- Google AI Studio Build mode docs: https://ai.google.dev/gemini-api/docs/aistudio-build-mode
+- Motion for React docs: https://motion.dev/docs/react
+- Motion layout animations: https://motion.dev/docs/react-layout-animations
+- Motion GitHub repository/license: https://github.com/motiondivision/motion
+- Motion Primitives repository: https://github.com/ibelick/motion-primitives
+- React Bits repository: https://github.com/DavidHDev/react-bits
+
+Check each repository's current license, package requirements and maintenance status before copying or installing anything. The React Bits repository currently lists MIT + Commons Clause, which has additional restrictions; do not treat it as plain MIT. Prefer Motion's MIT-licensed core for general animation where suitable. Motion Primitives is also listed as MIT but is beta, so inspect each selected component carefully.
+
+The Google AI Studio Build mode documentation describes a React-based web frontend by default, a Node.js runtime for server-side work and npm usage, live preview, multi-file management, annotation-mode iteration, GitHub import/sync and ZIP export. Use these features when available in the current workspace. Do not add backend infrastructure, Firebase, paid resources, Gemini API calls or OAuth merely because the platform offers them.
+
+9.5 AUTONOMOUS EXECUTION
+
+The user wants the work completed without routine approval checkpoints.
+- Make ordinary, reversible implementation decisions independently.
+- Do not stop after showing research or a plan.
+- Do not request approval for each visual choice or dependency if its license and purpose are clear.
+- If a feature is blocked by a real platform permission, billing, account or authentication requirement, state the exact blocker and continue all other work.
+- Do not bypass security controls or misrepresent an unavailable capability.
+- Do not deploy, publish, share publicly or enable paid resources without explicit user authorization.
+
+======================================================================
+10. VISUAL QA — INSPECT THE REAL PRODUCT, NOT ONLY THE CODE
+======================================================================
+
+Use the live preview and actual browser-visible output. Source code review is not a substitute for visual inspection. If an actual browser automation tool is available, use it; otherwise use AI Studio's live preview and annotation/inspection features. Do not claim to have used unavailable tools.
+
+Required viewports where the preview/browser supports them:
+- Desktop: 1440 × 900.
+- Laptop: 1280 × 800.
+- Tablet: 768 × 1024.
+- Mobile: 390 × 844.
+- A narrow mobile width around 360 px if practical.
+
+Inspect EVERY major page and at least the following states:
+
+VISUAL COMPOSITION
+- first impression and hierarchy;
+- page title placement and alignment;
+- typography, font character, line height and wrapping;
+- spacing rhythm and edge alignment;
+- card sizes and visual balance;
+- contrast, surfaces, shadows and borders;
+- icon size and consistency;
+- real content density and empty states;
+- responsive reflow and horizontal overflow.
+
+INTERACTION STATES
+- default, hover, focus-visible, pressed, selected, disabled and loading states;
+- keyboard navigation and touch behavior;
+- open/close menus and dialogs;
+- focus management and Escape behavior;
+- loading, success, error and cancellation states;
+- reduced-motion mode.
+
+ANIMATION QUALITY
+- no accidental layout jumps;
+- no flicker or stale layout measurements;
+- no elements moving independently when they should feel connected;
+- no excessive bounce, sluggish easing or animation that blocks the next action;
+- no menu/dialog clipped outside the viewport;
+- no hover-only controls;
+- no persistent motion while the user is trying to read;
+- no reduced-motion regressions;
+- no performance drop caused by too many animated layers or event listeners.
+
+REAL INTERACTION TESTS
+- Start, pause, resume and complete a focus session.
+- Refresh during an active session and verify the correct timer state.
+- Change calendar day/week/month and verify the data remains correct.
+- Open a subject/session detail and close it; verify shared-element transition does not corrupt layout.
+- Expand and close search; test Enter, Escape and keyboard focus.
+- Open contextual menus near each screen edge.
+- Toggle settings on/off.
+- Favorite/pin a subject if this feature is included; reload and verify persistence.
+- Start and cancel a hold-to-confirm flow; then complete it on a safe test state.
+- Verify import/export operation, real progress state and failure handling if implemented.
+- Enter and exit focus mode.
+- Complete and undo a task/session where supported.
+- Reload the app and verify all intended persisted data.
+
+After the first visual pass, rank the five most important defects by user impact. Fix those first. Run a second full pass. Then perform a final polish pass specifically for spacing, typography, motion timing, responsive edges and animation consistency. At least three distinct inspection/refinement cycles are expected where the tool environment allows.
+
+If browser automation is available, add or run Playwright smoke tests for the critical journeys. If it is unavailable, state that visual/manual preview testing was used instead. Never claim a passing test without running it.
+
+======================================================================
+11. ACCESSIBILITY AND PERFORMANCE
+======================================================================
+
+Accessibility:
+- Semantic HTML and meaningful accessible names.
+- Keyboard navigation and visible focus indicators.
+- Correct dialog focus behavior and Escape handling.
+- Adequate contrast for text and essential controls.
+- Reduced-motion support.
+- No color-only communication for task or exam states.
+- Touch targets suitable for mobile use.
+
+Performance:
+- Avoid unnecessary heavy dependencies and animation packages.
+- Prefer transform/opacity for motion.
+- Avoid expensive continuous animation when the app is idle.
+- Lazy-load only where it meaningfully improves initial loading.
+- Keep charts, icons and date utilities appropriately scoped.
+- Avoid large 3D scenes, video backgrounds and decorative effects that slow a study tool.
+- Check console errors, failed requests and obvious layout shifts.
+
+Additional motion performance requirements:
+- Use reduced-motion support at the component and global level.
+- Prefer transform and opacity over layout-affecting animation.
+- Avoid continuous animation loops when the app is idle or the relevant component is offscreen.
+- Clean up animation frames, pointer listeners, observers and subscriptions.
+- Use passive pointer/scroll listeners where appropriate.
+- Avoid triggering React state updates on every pointer movement when Motion Values, refs or requestAnimationFrame are more suitable.
+- Ensure timer accuracy is based on timestamps/deadlines, not animation frame counts.
+- Keep controls usable when animations are throttled or disabled.
+- Measure actual loading and interaction responsiveness; do not assume a visual transition makes the application faster.
+
+======================================================================
+12. DEFINITION OF DONE
+======================================================================
+
+The task is not finished merely because the preview renders.
+
+Complete all applicable requirements below:
+
+[ ] Existing project was inspected before editing (if source was imported).
+[ ] This Google AI Studio master prompt and the imported application were checked; the obsolete V4 prompt was ignored.
+[ ] Subject corrections are consistent everywhere: EG I = Optique; EG II = Électrostatique.
+[ ] Algorithmique & programmation exam remains visible on January 12, but is excluded from revision sessions.
+[ ] Existing working features remain functional.
+[ ] Design system is coherent and visibly more polished.
+[ ] Typography, spacing, color, surfaces and hierarchy have been refined.
+[ ] Important buttons, tabs, toggles, menus and cards have appropriate interaction states.
+[ ] Motion is purposeful, smooth and supports reduced-motion preferences.
+[ ] Relevant requested micro-interactions are implemented: toggle squash, hold-to-confirm, magnetic primary CTA, gliding pill tabs, real loading skeleton handoff, a real JSON backup button-to-progress flow, origin-aware menus, expandable search, a velocity-aware focus-duration tooltip and liquid-fill favorite/pin-subject interaction.
+[ ] Additional motion patterns are implemented where they improve the product: save/completion pulse, shared-layout expansion, icon crossfades, restrained elastic drag/sheet behavior, selective mask reveals and focus-mode dimming.
+[ ] Frequent actions remain faster and less animated than rare actions; primary actions are easy to reach and each view avoids competing primary CTAs.
+[ ] The visual style avoids generic purple gradients, fake metrics, emoji feature cards, decorative blobs and empty marketing slogans.
+[ ] The app has completed at least three meaningful visual inspection/refinement passes where the environment permits.
+[ ] Focus duration defaults to 45 minutes, can be adjusted from 25–60 minutes, and never exceeds the user's stated maximum; breaks default to 15 minutes.
+[ ] JSON backup export/import validates data and never overwrites existing study history without clear confirmation.
+[ ] Focus timer behavior is accurate and robust.
+[ ] Timetable and exam countdown data are correct.
+[ ] Progress calculations are based on real data.
+[ ] Persistence works after reload.
+[ ] Desktop and mobile layouts have been inspected.
+[ ] Keyboard and accessibility basics have been tested.
+[ ] No obvious console/build/runtime errors remain.
+[ ] Open-source licenses and reused components are documented in DESIGN_RESEARCH.md.
+[ ] Implemented motion tokens and component-specific animation decisions are documented in MOTION_SYSTEM.md or a dedicated section of DESIGN_RESEARCH.md.
+[ ] Google AI Studio live preview, Code tab, annotation mode and GitHub sync have been used where available and appropriate.
+[ ] The README explains how to run/use the application.
+[ ] Any remaining limitation is accurately documented.
+
+Create or update:
+
+- DESIGN_RESEARCH.md — sources, licenses and reused code/components.
+- README.md — project purpose, how to run and key functionality.
+- BUILD_LOG.md — completed changes, tests, actual results and remaining limitations.
+
+Do not create unnecessary documentation files or duplicate this specification.
+
+======================================================================
+12A. OBSOLETE V4 FILE — EXPLICIT NON-USE RULE
+======================================================================
+
+Before finishing, confirm that no implementation decision was sourced from any obsolete prompt file. Old Codex V4, AI Studio V1/V2 and the earlier visual-refinement prompt are not active specifications. Do not open them, summarize them, quote them or use them to fill gaps. Use this V3 document and the imported Study-OS source code only, together with the user's later direct instructions.
+
+If any obsolete prompt conflicts with this document, ignore the obsolete prompt. If an instruction appears only in an obsolete prompt and is not present in this V3 document, the imported app, or the user's later direct instructions, do not implement it merely because it appears in an old file.
+
+======================================================================
+13. FINAL HANDOFF
+======================================================================
+
+When finished, provide a concise but complete report:
+
+1. What was inspected and what was changed.
+2. Which pages/components received visual improvements.
+3. Which animations and micro-interactions were added, where they appear, and how reduced-motion works.
+4. Which open-source packages/components were reused, with license references.
+5. Which functional tests were actually run and their results.
+6. Whether desktop, tablet and mobile previews were inspected.
+7. How to run the app and how to export/sync the source.
+8. Any remaining limitation or user action genuinely required.
+
+Do not deploy, publish or publicly share the app. Leave it saved in the AI Studio project and synchronized with the private repository if GitHub sync is connected and authorized.
+
+FINAL QUALITY BAR:
+
+The finished Study-OS should feel like a carefully designed premium productivity product. Every screen should be visually coherent. Every visible control should do what it promises. Animation should feel intentional. The timetable and exam data must be accurate. The application must remain fast, readable and usable for long study days.
+
+Do not optimize for the most impressive-looking screenshot alone. Optimize for the complete, reliable experience of using Study-OS every day.
+
+CURRENT REFERENCE LINKS (VERIFY BEFORE USE):
+- Google AI Studio Build mode: https://ai.google.dev/gemini-api/docs/aistudio-build-mode
+- Motion for React: https://motion.dev/docs/react
+- Motion layout animations: https://motion.dev/docs/react-layout-animations
+- Motion GitHub repository (MIT): https://github.com/motiondivision/motion
+- Motion Primitives GitHub repository (MIT; beta): https://github.com/ibelick/motion-primitives
+- React Bits GitHub repository (MIT + Commons Clause; verify permitted use): https://github.com/DavidHDev/react-bits
+
+END OF SPECIFICATION.

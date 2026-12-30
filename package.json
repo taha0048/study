@@ -7,12 +7,16 @@
     "start": "node server.js",
     "dev": "node server.js",
     "test": "node --test tests/*.test.js",
-    "lint": "node scripts/check.js",
-    "build": "node scripts/build.js",
-    "preview": "node scripts/preview.js",
+    "lint": "node --check server.js && node --check app.js && node --check data.js && node --check model.js && node --check views.js && node --check vendor/lucide.js",
+    "build": "node --check server.js && node --check app.js && node --check data.js && node --check model.js && node --check views.js && node --check vendor/lucide.js",
+    "preview": "node server.js",
     "test:browser": "node scripts/browser-test.js"
   },
   "devDependencies": {
     "playwright": "1.58.2"
+  },
+  "dependencies": {
+    "chart.js": "^4.6.4",
+    "lucide-static": "^1.97.0"
   }
 }

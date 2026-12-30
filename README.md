@@ -1,6 +1,6 @@
 # Study OS
 
-A local exam-revision workspace built from the V4 brief. The application includes an overview, daily time blocks, exam calendar, subject pages, focus timer, progress and review tools, and settings with JSON backups.
+A local-first exam revision workspace with an editorial warm dark olive-and-amber interface, responsive layouts, accessible interactions, and a complete motion system honoring reduced-motion preferences.
 
 ## Run
 
@@ -10,40 +10,46 @@ Use Node.js 22 or newer.
 npm start
 ```
 
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173). The app runs without installing packages. Set the `PORT` environment variable to use another local port.
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000). The server binds to `0.0.0.0:3000` (override with `PORT`).
 
-## Development checks
+## Checks
 
 ```sh
-npm ci
-npm test
 npm run lint
 npm run build
 npm run preview
 ```
 
-The preview command serves the built files in `dist/`. The lint command checks JavaScript syntax.
+`lint` and `build` run `node --check` syntax validation on `server.js`, `app.js`, `data.js`, `model.js`, `views.js`, and `vendor/lucide.js`.
 
-For browser checks, run `npm run test:browser`. The test uses installed Microsoft Edge when available, or Playwright Chromium. If neither is present, install Chromium with `npx playwright install chromium`. Browser checks save screenshots in `.qa/` and use an isolated test workspace.
+## Key Features
 
-## Data and behavior
+- **Overview**: Balanced dashboard combining next exam countdown, focus block launch CTA, daily agenda, pinned subjects quick access, daily progress against target, upcoming schedule, and honest revision totals.
+- **Daily plan**: Time-blocked revision sessions with a sleek progress meter, session confirmation (manual actual minutes), schedule edits, and an origin-aware context menu per row.
+- **Exam calendar**: Official timetable in `Africa/Tunis` with **Day / Week / Month** segmented views, gliding active indicator, color-coded subject dots, and exam detail modals.
+- **Subjects**: Subject cards and detail pages with pin/favorite toggles (persisted locally to Overview quick access), editable notes, linked exams, and revision progress bars.
+- **Focus timer**: Recoverable deadline-based timer (`45 min` default, adjustable `25–60 min`), configurable break length (`15 min` default), linked study session selector, **Focus mode** (`Esc` to exit), and sound alert toggle. Timer completion never auto-marks a session done.
+- **Progress & review**: Planned vs. confirmed minutes bar chart (Chart.js + accessible data table), per-subject progress bars, daily reflections, and mistake log.
+- **Expandable search**: Click Search or press `/` to filter subjects, exams, and revision sessions with live dropdown results and keyboard navigation.
+- **Settings & data**: Light/dark theme, sound alert, **Reduce motion** switch, velocity-tilt focus duration slider (`25–60 min`), break & daily target (`60–600 min`) controls, progressive JSON backup export, async-validated JSON import preview, and hold-to-confirm progress reset (with keyboard confirmation dialog fallback).
 
-The timetable is defined in `data.js`. Date and time calculations use Africa/Tunis. The initial overview previews the first study day before the planner begins. After the period ends, it shows the recovery-day state and completed exam timetable.
+## Data Invariants & Local Storage
 
-Changes are stored in the browser’s local storage on this device. Download a JSON backup from Settings & data before changing browsers or clearing browser data. Import validates the backup and asks for confirmation before replacing the workspace. If stored data cannot be read, the app retains it and offers a download and recovery option.
+- Canonical timetable, subjects, and exams live in `data.js`. All dates and times use `Africa/Tunis`.
+- `op` (`Optique`, alias `Électricité générale I`) and `el` (`Électrostatique`, alias `Électricité générale II`) preserve confirmed course mappings.
+- `pr` (`Algorithmique & programmation`) appears on `Tue 12 Jan 2027, 14:00–15:30` as an exam-only event with **0** revision sessions and an attendance reminder.
+- `tc` (`Tech de communication`) preserves its editable mapping note with no separate exam or revision sessions.
+- All data stays in `localStorage` on this device (`study-os-v4` schema, backward-compatible with optional `favorites`, `breakMinutes`, `dailyTargetMinutes`, and `reducedMotion` fields). No cloud backend or external accounts are used.
 
-Completion requires confirmation of actual study minutes. Starting or finishing a timer does not automatically mark a session complete. Reset progress clears completion records and the timer while preserving schedule edits, notes and reflections.
+## Project Layout
 
-Algorithmique & programmation remains an exam-only event with an attendance reminder. Tech de communication has an editable mapping note and no separate exam or revision sessions.
-
-## Project layout
-
-- `data.js` contains canonical subjects, exams and revision sessions.
-- `model.js` handles dates, time blocks, totals, validation and timer recovery.
-- `views.js` renders the application screens.
-- `app.js` manages navigation, interactions, local persistence and charts.
-- `styles.css` contains the responsive theme and interaction styles.
-- `vendor/` contains locally bundled components and license notices.
-- `tests/` and `scripts/` contain checks, build tooling and browser tests.
-
-See `DESIGN_RESEARCH.md`, `RESEARCH_NOTES.md` and `THIRD_PARTY_NOTICES.md` for component choices and attribution.
+- `index.html` — Entry point, metadata, and Google Fonts (`Fraunces`, `Plus Jakarta Sans`, `IBM Plex Mono`).
+- `styles.css` — Design tokens, dark/light themes, responsive layouts, and motion styles.
+- `data.js` — Canonical subjects, exams, and revision sessions.
+- `model.js` — Dates, totals, validation, backup normalization, and deadline-based timer recovery.
+- `views.js` — Screen templates and reusable UI components.
+- `app.js` — Routing, state persistence, interactions, Chart.js lifecycle, and motion controllers.
+- `vendor/` — Locally bundled `lucide.js` (45 icons) and `chart.umd.js`.
+- `server.js` — Minimal Node built-in HTTP static server bound to `0.0.0.0:3000`.
+- `DESIGN_RESEARCH.md` — Typography, open-source component attributions, and Motion System table.
+- `BUILD_LOG.md` — Summary of completed changes, verification results, and limitations.
